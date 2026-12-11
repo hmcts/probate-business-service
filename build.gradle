@@ -141,7 +141,7 @@ def versions = [
         pact_version                  : '4.1.11',
         probateCommons                : '2.5.0',
         restAssured                   : '6.3.0',
-        serenity                      : '5.4.2',
+        serenity                      : '5.4.3',
         serenityreporter              : '4.1.6',
         springBootVersion             : '4.1.2',
         springDocOpenUi               : '3.2.1',
