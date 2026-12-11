@@ -1,7 +1,7 @@
 #!groovy
 import uk.gov.hmcts.contino.AppPipelineDsl
 
-@Library("Infrastructure@2.16.0")
+@Library("Infrastructure@2.19.0")
 
 String product = "probate"
 String component = "business-service"
