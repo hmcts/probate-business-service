@@ -200,7 +200,9 @@ dependencies {
     implementation group: 'com.fasterxml.jackson.core', name: 'jackson-databind', version: versions.jacksonVersion
     implementation group: 'com.fasterxml.jackson.core', name: 'jackson-core', version: versions.jacksonVersion
     implementation group: 'com.fasterxml.jackson.core', name: 'jackson-annotations', version: '2.23'
-    implementation group: 'com.github.hmcts', name: 'probate-commons', version: versions.probateCommons
+    implementation("com.github.hmcts:probate-commons:${versions.probateCommons}") {
+      exclude group: 'io.springfox'
+    }
     implementation group: 'org.springdoc', name: 'springdoc-openapi-starter-webmvc-ui', version: versions.springDocOpenUi
     implementation group: 'io.swagger.core.v3', name: 'swagger-annotations', version: versions.swaggerAnnotations
     implementation group: 'org.springframework.cloud', name: 'spring-cloud-openfeign-core'
@@ -209,11 +211,6 @@ dependencies {
     annotationProcessor group: 'org.projectlombok', name: 'lombok', version: versions.lombok
     compileOnly group: 'org.projectlombok', name: 'lombok', version: versions.lombok
     implementation group: 'com.launchdarkly', name: 'launchdarkly-java-server-sdk', version: '7.20.0'
-
-    //Solves CVE-2025-48989
-    implementation group: 'org.apache.tomcat.embed', name: 'tomcat-embed-core', version: versions.tomcat
-    implementation group: 'org.apache.tomcat.embed', name: 'tomcat-embed-el', version: versions.tomcat
-    implementation group: 'org.apache.tomcat.embed', name: 'tomcat-embed-websocket', version: versions.tomcat
 
     testImplementation group: 'org.springframework.boot', name: 'spring-boot-starter-test', version: versions.springBootVersion
     testImplementation group: 'org.springframework.boot', name: 'spring-boot-starter-webmvc-test', version: versions.springBootVersion
