@@ -5,10 +5,22 @@
     "local>hmcts/.github//renovate/automerge-all"
   ],
   "automergeSchedule": ["after 8am and before 2pm every weekday"],
-  "schedule": ["after 8am and before 2pm every weekday"],
+  "timezone": "Europe/London",
+  "schedule": ["* 8-13 * * 1-5"],
   "ignoreDeps": [
     "com.github.hmcts:probate-commons",
-    "com.github.hmcts:probate-pact-commons",
-    "hmctsprod.azurecr.io/base/java"
+    "com.github.hmcts:probate-pact-commons"
+  ],
+  "packageRules": [
+    {
+      "description": "Ignore Java base image",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["hmctsprod.azurecr.io/base/java"],
+      "enabled": false
+    },
+    {
+      "matchPackageNames": ["/pact/"],
+      "enabled": false
+    }
   ]
 }
