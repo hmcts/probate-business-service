@@ -133,21 +133,20 @@ def versions = [
         applicationInsightsVersion    : '3.7.10',
         commonsBeanutils              : '1.11.0',
         commonsFileuploadVersion      : '1.6.0',
+        fortifyClient                 : '1.4.10',
         jacksonVersion                : '2.23.0',
         jjwtApi                       : '0.13.0',
-        junit_jupiter                 : '5.12.2',
         logging                       : '8.0.0',
         lombok                        : '1.18.48',
         pact_version                  : '4.1.11',
-        probateCommons                : '2.5.0',
+        probateCommons                : '2.5.1',
         restAssured                   : '6.3.0',
         serenity                      : '5.4.2',
         serenityreporter              : '4.1.6',
         springBootVersion             : '4.1.2',
         springDocOpenUi               : '3.2.1',
         swaggerAnnotations            : '3.0.0',
-        pdfServiceClient              : '9.0.0',
-        fortifyClient                 : '1.4.10'
+        pdfServiceClient              : '9.0.0'
 ]
 
 dependencyManagement {
@@ -258,9 +257,6 @@ dependencies {
         implementation("commons-fileupload:commons-fileupload") {
           version { strictly(versions.commonsFileuploadVersion) }
         }
-        // CVE-2020-13956
-        implementation('org.apache.httpcomponents:httpclient:4.5.14')
-        testFunctionalImplementation('org.apache.httpcomponents:httpclient:4.5.14')
     }
 }
 
